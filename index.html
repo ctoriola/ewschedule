@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lyrics to EasyWorship</title>
-<meta name="description" content="Turn a Word document of song lyrics, or songs you search for, into a ready-to-open EasyWorship schedule (.ewsx).">
+<title>Lyrics to EasyWorship &amp; FreeShow</title>
+<meta name="description" content="Turn a Word document of song lyrics, or songs you search for, into a ready-to-open EasyWorship schedule (.ewsx) or FreeShow project (.project).">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -301,7 +301,7 @@
     <div class="hero-inner">
       <span class="eyebrow"><b>New</b> Search any song by a line you remember</span>
       <h1>Lyrics to EasyWorship.<br><span class="grad">Effortlessly.</span></h1>
-      <p class="lead">Drop in the week's lyrics document or search for songs. AI sorts it into songs and title slides, labels verses and choruses, and builds a schedule you can open straight in EasyWorship.</p>
+      <p class="lead">Drop in the week's lyrics document or search for songs. AI sorts it into songs and title slides, labels verses and choruses, and builds a schedule you can open straight in EasyWorship or FreeShow.</p>
 
       <div class="command" id="drop">
         <form id="findForm" role="search">
@@ -321,7 +321,7 @@
           <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           <span>Drop a lyrics <b>.docx</b> here or <label class="up" for="file">upload one</label></span>
           <label class="ai-opt" title="Sends the document's text to Groq and Google Gemini"><input type="checkbox" id="useAi" checked> AI clean-up</label>
-          <span class="chips" aria-hidden="true"><span class="chip">DOCX</span><span class="chip">EWSX</span></span>
+          <span class="chips" aria-hidden="true"><span class="chip">DOCX</span><span class="chip">EWSX</span><span class="chip">FreeShow</span></span>
         </div>
       </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -330,6 +330,7 @@
       <div class="works-label">Works with</div>
       <div class="works">
         <span><i style="background:#0f3b7d"></i>EasyWorship 7</span>
+        <span><i style="background:#e6349c"></i>FreeShow</span>
         <span><i style="background:#2b579a"></i>Word .docx</span>
         <span><i style="background:linear-gradient(135deg,#ff8a7a,#b9a8ff)"></i>LRCLIB</span>
         <span><i style="background:#ffd23f"></i>Genius</span>
@@ -349,6 +350,9 @@
     <div class="bar">
       <div class="opts">
         <span id="summary"></span>
+        <label title="Which presentation software the download is for">For
+          <select id="format"><option value="ew">EasyWorship (.ewsx)</option><option value="fs">FreeShow (.project)</option></select>
+        </label>
         <label>Lines per slide
           <select id="perSlide"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
         </label>
@@ -358,7 +362,7 @@
       </div>
       <div class="acts">
         <button id="previewBtn">Preview</button>
-        <button class="primary" id="download">Download .ewsx</button>
+        <button class="primary dl-btn" id="download">Download .ewsx</button>
       </div>
     </div>
 
@@ -406,8 +410,8 @@
           <div class="mini-file"><div class="doc">DOCX</div><div class="arrow"></div><div class="ew">EWSX</div></div>
         </div>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
-        <h3>Opens in EasyWorship</h3>
-        <p>Download a real .ewsx schedule. File → Open Schedule and you're live.</p>
+        <h3>Opens in EasyWorship or FreeShow</h3>
+        <p>Download a real .ewsx schedule or a FreeShow .project. Open it and you're live.</p>
       </article>
       <article class="tile w8">
         <div class="art">
@@ -458,7 +462,7 @@
     <div class="steps">
       <div class="step"><h3>Add your songs</h3><p>Upload the week's lyrics .docx, search for songs by title or a remembered line, or both, in any order.</p></div>
       <div class="step"><h3>Check the schedule</h3><p>Rename, reorder, add title slides like Praise or Worship, and fix any lyric right in the editor.</p></div>
-      <div class="step"><h3>Download &amp; project</h3><p>Preview every slide, then download the .ewsx and open it in EasyWorship with File → Open Schedule.</p></div>
+      <div class="step"><h3>Download &amp; project</h3><p>Preview every slide, then download for EasyWorship (.ewsx) or FreeShow (.project) and open it.</p></div>
     </div>
   </section>
 
@@ -467,6 +471,7 @@
     <p class="sub">The short answers.</p>
     <div class="faq">
       <details><summary>Which EasyWorship versions does it work with?</summary><p>It creates EasyWorship 7 schedules (.ewsx), using the same format and theme settings as a schedule saved from EasyWorship 7.</p></details>
+      <details><summary>Does it work with FreeShow?</summary><p>Yes. Choose “FreeShow (.project)” next to the download button. Each song becomes a FreeShow show with Verse, Chorus and Bridge groups (a repeated chorus is reused, not copied), and title slides like Praise or Worship become project sections. In FreeShow, use File → Import → FreeShow project, or drag the file into the window. The songs use your default FreeShow template.</p></details>
       <details><summary>Does the AI change our lyrics?</summary><p>No. The AI only decides where songs start and end, the titles, and the verse and chorus labels. The words on the slides come straight from your document. The only automatic tidy-ups are spacing, removing markers like “x3”, and capitalising the first letter of each line.</p></details>
       <details><summary>What if a song isn't found by search?</summary><p>Add it with “+ Song” and paste the lyrics, or include it in your .docx. If a song is found but its lyrics aren't, it's added with its title so you can paste the words in.</p></details>
       <details><summary>Is my document uploaded anywhere?</summary><p>With AI clean-up on, the document's text is sent to Groq and Google Gemini to sort it. Turn AI clean-up off to process everything in your browser with the basic rules. The schedule file itself is always built in your browser.</p></details>
@@ -477,8 +482,8 @@
 
 <footer>
   <div class="wrap">
-    <span>ewschedule · Lyrics to EasyWorship</span>
-    <span>Not affiliated with EasyWorship or Softouch Development.</span>
+    <span>ewschedule · Lyrics to EasyWorship &amp; FreeShow</span>
+    <span>Not affiliated with EasyWorship, Softouch Development or FreeShow.</span>
   </div>
 </footer>
 
@@ -488,7 +493,7 @@
       <h3 id="pvTitle">Schedule preview</h3>
       <div class="acts">
         <button id="closePreview">Back to editing</button>
-        <button class="primary" id="download2">Download .ewsx</button>
+        <button class="primary dl-btn" id="download2">Download .ewsx</button>
       </div>
     </div>
     <div id="pvBody"></div>
@@ -658,7 +663,7 @@
 
   var warmed = false;
   function render() {
-    if (!warmed) { warmed = true; warmUp(); }
+    if (!warmed && format() === 'ew') { warmed = true; warmUp(); }
     $('editor').classList.remove('hidden');
     renderSchedule();
     renderCards();
@@ -825,7 +830,39 @@
 
   // ---------- download ----------
 
+  var FORMATS = {
+    ew: { ext: '.ewsx', how: 'Open it in EasyWorship with File → Open Schedule.' },
+    fs: { ext: '.project', how: 'Open it in FreeShow with File → Import → FreeShow project, or drag it into FreeShow.' }
+  };
+  function format() { return FORMATS[$('format').value] ? $('format').value : 'ew'; }
+  function setFormat(f) {
+    $('format').value = FORMATS[f] ? f : 'ew';
+    try { localStorage.setItem('format', format()); } catch (e) {}
+    document.querySelectorAll('.dl-btn').forEach(function (b) { b.textContent = 'Download ' + FORMATS[format()].ext; });
+  }
+
+  function saveBlob(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  function downloadFreeShow() {
+    var list = items.map(function (it) {
+      return { kind: it.kind, title: (it.title || '').trim() || 'Untitled', author: it.kind === 'song' ? (it.author || '').trim() : '',
+        parts: it.kind === 'song' ? C.textToParts(it.text) : [] };
+    }).filter(function (it) { return it.kind === 'section' || it.parts.length; });
+    if (!list.length) { status('Add something to the schedule first.', 'err'); return; }
+    var data = C.buildFreeShowProject(docName, list, +$('perSlide').value, +$('maxChars').value || Infinity);
+    var name = docName + FORMATS.fs.ext;
+    saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), name);
+    status('Downloaded ' + name + ' with ' + list.length + ' items. ' + FORMATS.fs.how);
+  }
+
   function download() {
+    if (format() === 'fs') return downloadFreeShow();
     var list = items.map(function (it) {
       return { title: (it.title || '').trim() || 'Untitled', author: it.kind === 'song' ? (it.author || '').trim() : '',
         slides: slidesOf(it).map(function (s) { return s.lines; }) };
@@ -836,12 +873,9 @@
       var db = C.buildDatabase(r[0], new Uint8Array(r[1]), list);
       return C.buildEwsx(JSZip, db).generateAsync({ type: 'blob', compression: 'DEFLATE' });
     }).then(function (blob) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = docName + '.ewsx';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-      status('Downloaded ' + a.download + ' with ' + list.length + ' items. Open it in EasyWorship with File → Open Schedule.');
+      var name = docName + FORMATS.ew.ext;
+      saveBlob(blob, name);
+      status('Downloaded ' + name + ' with ' + list.length + ' items. ' + FORMATS.ew.how);
     }).catch(function (e) { status('Could not build the schedule: ' + e.message, 'err'); });
   }
 
@@ -854,6 +888,8 @@
   drop.addEventListener('drop', function (e) { loadFile(e.dataTransfer.files[0]); });
 
   $('perSlide').onchange = render;
+  $('format').onchange = function () { setFormat($('format').value); };
+  try { setFormat(localStorage.getItem('format') || 'ew'); } catch (e) { setFormat('ew'); }
   $('maxChars').oninput = render;
   $('addSong').onclick = function () { items.push({ id: nextId++, kind: 'song', title: 'New song', author: '', text: '' }); render(); };
   $('addTitle').onclick = function () { items.push({ id: nextId++, kind: 'section', title: 'Special Song', author: '', text: '' }); render(); };
