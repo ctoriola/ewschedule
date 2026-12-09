@@ -6,7 +6,7 @@ Upload a `.docx` of song lyrics in any layout and download an EasyWorship 7 sche
 - **AI check** (`api/_judge.js`): Google Gemini, with Google Search, reviews the result: it looks songs up by their lyrics to set the official title and artist, fixes part labels (e.g. repeated blocks become Chorus) and re-joins songs that were split. It never changes lyric text. If Gemini is unavailable, the first result is used unchanged.
 - **Song search** (`api/song.js`): find a song by title, artist or a remembered line and add it to the schedule. Lyrics come from LRCLIB (free open lyrics database); Gemini with Google Search identifies songs from a lyric line and looks up lyrics LRCLIB lacks. Search and docx uploads can be combined in any order; uploads add to the schedule.
 - **Review**: edit titles and lyrics, drag to reorder the schedule, add title slides or songs, and preview every slide.
-- **FreeShow**: pick "FreeShow (.project)" next to the download button. Each song becomes a show with one slide group per part (Verse, Chorus, Bridge… mapped to FreeShow's global groups; a part's extra slides are children, and a repeated part reuses its slides). Title slides become project sections. Import with File → Import → FreeShow project.
+- **FreeShow**: choose FreeShow in the "Export for" switch next to the download button. Each song becomes a show with one slide group per part (Verse, Chorus, Bridge… mapped to FreeShow's global groups; a part's extra slides are children, and a repeated part reuses its slides). Title slides become project sections. Import with File → Import → FreeShow project.
 - **Slides**: 2 lines per slide by default; long lines get their own slide, and a `(translation)` line stays with the line it translates.
 
 ## Files
