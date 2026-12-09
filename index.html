@@ -63,7 +63,7 @@
   .hero { position: relative; padding: 72px 0 40px; overflow: hidden; isolation: isolate; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%); background-image: radial-gradient(rgba(12,14,19,.12) 1px, transparent 1.2px); background-size: 14px 14px; }
   /* outer layer only rotates (composited); inner layer is blurred once */
-  .ring { position: absolute; z-index: -1; left: 50%; top: -230px; width: min(1180px, 150vw); aspect-ratio: 1; margin-left: calc(min(1180px, 150vw) / -2); pointer-events: none; will-change: transform; animation: ringspin 40s linear infinite; }
+  .ring { position: absolute; z-index: -1; left: 50%; top: -230px; width: min(1180px, 150vw); aspect-ratio: 1; margin-left: calc(min(1180px, 150vw) / -2); pointer-events: none; will-change: transform; animation: ringspin 16s linear infinite; }
   .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
     background: conic-gradient(from 200deg, rgba(255,138,122,0) 0%, rgba(255,128,110,.75) 16%, rgba(255,160,180,.55) 30%, rgba(196,176,255,.45) 48%, rgba(120,160,255,.6) 62%, rgba(70,140,255,.8) 74%, rgba(63,140,255,0) 92%);
     -webkit-mask: radial-gradient(circle closest-side, transparent 50%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.6) 70%, #000 78%, rgba(0,0,0,.55) 86%, rgba(0,0,0,.15) 94%, transparent 100%);
@@ -183,6 +183,11 @@
   .mini-file { display: flex; align-items: center; gap: 14px; }
   .mini-file .doc { width: 64px; height: 80px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; font-weight: 700; font-size: 11px; color: var(--blue); }
   .mini-file .arrow { width: 50px; height: 2px; background: linear-gradient(90deg, var(--ink), var(--blue-2)); }
+  .mini-file .ew.fs { border-top-color: #e6349c; font-size: 11px; }
+  .mini-file:has(.fs) { gap: 10px; }
+  .mini-file:has(.fs) .arrow { width: 28px; }
+  .mini-file:has(.fs) .doc { width: 54px; height: 68px; }
+  .mini-file:has(.fs) .ew { width: 62px; height: 62px; border-radius: 16px; }
   .mini-file .ew { width: 72px; height: 72px; border-radius: 18px; background: var(--dark); box-shadow: var(--shadow-lg); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px; border-top: 3px solid var(--blue-2); }
 
   /* steps */
@@ -299,9 +304,9 @@
   <section class="hero">
     <div class="ring" aria-hidden="true"></div>
     <div class="hero-inner">
-      <span class="eyebrow"><b>New</b> Search any song by a line you remember</span>
-      <h1>Lyrics to EasyWorship.<br><span class="grad">Effortlessly.</span></h1>
-      <p class="lead">Drop in the week's lyrics document or search for songs. AI sorts it into songs and title slides, labels verses and choruses, and builds a schedule you can open straight in EasyWorship or FreeShow.</p>
+      <span class="eyebrow"><b>New</b> Now exports to FreeShow too</span>
+      <h1>Lyrics to slides.<br><span class="grad">Effortlessly.</span></h1>
+      <p class="lead">Drop in the week's lyrics document or search for songs. AI sorts it into songs and title slides, labels verses and choruses, and builds a schedule you can open straight in EasyWorship 7 or FreeShow.</p>
 
       <div class="command" id="drop">
         <form id="findForm" role="search">
@@ -321,7 +326,7 @@
           <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           <span>Drop a lyrics <b>.docx</b> here or <label class="up" for="file">upload one</label></span>
           <label class="ai-opt" title="Sends the document's text to Groq and Google Gemini"><input type="checkbox" id="useAi" checked> AI clean-up</label>
-          <span class="chips" aria-hidden="true"><span class="chip">DOCX</span><span class="chip">EWSX</span><span class="chip">FreeShow</span></span>
+          <span class="chips" aria-hidden="true"><span class="chip">DOCX</span><span class="chip">EWSX</span><span class="chip">PROJECT</span></span>
         </div>
       </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -382,7 +387,7 @@
 
   <section class="block wrap" id="features">
     <h2>Built for <span class="grad">Sunday mornings</span></h2>
-    <p class="sub">Everything the media team needs to go from a lyrics sheet to a projected schedule in minutes, not hours.</p>
+    <p class="sub">Everything the media team needs to go from a lyrics sheet to a projected schedule in minutes, not hours, in EasyWorship or FreeShow.</p>
     <div class="bento">
       <article class="tile w7">
         <div class="art">
@@ -407,11 +412,11 @@
       </article>
       <article class="tile w4">
         <div class="art">
-          <div class="mini-file"><div class="doc">DOCX</div><div class="arrow"></div><div class="ew">EWSX</div></div>
+          <div class="mini-file"><div class="doc">DOCX</div><div class="arrow"></div><div class="ew">EWSX</div><div class="ew fs">FreeShow</div></div>
         </div>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
         <h3>Opens in EasyWorship or FreeShow</h3>
-        <p>Download a real .ewsx schedule or a FreeShow .project. Open it and you're live.</p>
+        <p>Pick your software, download, open. A real .ewsx schedule for EasyWorship or a .project for FreeShow.</p>
       </article>
       <article class="tile w8">
         <div class="art">
@@ -470,7 +475,7 @@
     <h2>Questions</h2>
     <p class="sub">The short answers.</p>
     <div class="faq">
-      <details><summary>Which EasyWorship versions does it work with?</summary><p>It creates EasyWorship 7 schedules (.ewsx), using the same format and theme settings as a schedule saved from EasyWorship 7.</p></details>
+      <details><summary>Which presentation software does it work with?</summary><p>EasyWorship 7 and FreeShow. For EasyWorship it creates a .ewsx schedule, using the same format and theme settings as a schedule saved from EasyWorship 7. For FreeShow it creates a .project file. Choose which one next to the download button; the app remembers your choice.</p></details>
       <details><summary>Does it work with FreeShow?</summary><p>Yes. Choose “FreeShow (.project)” next to the download button. Each song becomes a FreeShow show with Verse, Chorus and Bridge groups (a repeated chorus is reused, not copied), and title slides like Praise or Worship become project sections. In FreeShow, use File → Import → FreeShow project, or drag the file into the window. The songs use your default FreeShow template.</p></details>
       <details><summary>Does the AI change our lyrics?</summary><p>No. The AI only decides where songs start and end, the titles, and the verse and chorus labels. The words on the slides come straight from your document. The only automatic tidy-ups are spacing, removing markers like “x3”, and capitalising the first letter of each line.</p></details>
       <details><summary>What if a song isn't found by search?</summary><p>Add it with “+ Song” and paste the lyrics, or include it in your .docx. If a song is found but its lyrics aren't, it's added with its title so you can paste the words in.</p></details>
