@@ -357,10 +357,99 @@
     return zip;
   }
 
+  // ---------- FreeShow project (.project) ----------
+  // A FreeShow project file is plain JSON: { project, parentFolder, shows }.
+  // Each song becomes a show (one slide group per part, extra slides of a part
+  // as children), each title slide becomes a project section.
+
+  function fsId(n) {
+    var a = '0123456789abcdefghijklmnopqrstuvwxyz', s = '';
+    for (var i = 0; i < (n || 11); i++) s += a[Math.floor(Math.random() * 36)];
+    return s;
+  }
+
+  // FreeShow's built-in global groups
+  function fsGlobalGroup(label) {
+    var l = String(label || '').toLowerCase().replace(/\d+/g, '').replace(/[^a-z]+/g, ' ').trim();
+    if (/^pre ?chorus$/.test(l)) return 'pre_chorus';
+    if (/^(chorus|refrain|hook)$/.test(l)) return 'chorus';
+    if (/^(verse|bridge|intro|outro|tag)$/.test(l)) return l;
+    if (/^(ending|end)$/.test(l)) return 'outro';
+    return '';
+  }
+
+  var FS_ITEM_STYLE = 'top:88px;left:50px;height:904px;width:1820px;';
+
+  function fsItems(lines) {
+    return [{
+      type: 'text', style: FS_ITEM_STYLE,
+      lines: lines.map(function (l) { return { align: '', text: [{ value: l, style: 'font-size: 100px;' }] }; })
+    }];
+  }
+
+  // song: {title, author, parts: [{label, lines}]}
+  function buildFreeShowShow(song, perSlide, maxChars, now) {
+    var layoutId = fsId(), slides = {}, layout = [], seen = {};
+    song.parts.forEach(function (part) {
+      var chunks = toSlides([part], perSlide, maxChars);
+      if (!chunks.length) return;
+      // a part repeated word for word (e.g. the chorus) reuses its slides
+      var key = (part.label || '') + '\n' + part.lines.join('\n');
+      if (seen[key]) { layout.push({ id: seen[key] }); return; }
+      var parentId = fsId(), children = [];
+      chunks.forEach(function (c, i) {
+        if (i === 0) return;
+        var cid = fsId();
+        children.push(cid);
+        slides[cid] = { group: null, color: null, settings: {}, notes: '', items: fsItems(c.lines) };
+      });
+      var slide = { group: part.label || '', color: null, settings: {}, notes: '', items: fsItems(chunks[0].lines) };
+      var g = fsGlobalGroup(part.label);
+      if (g) slide.globalGroup = g;
+      if (children.length) slide.children = children;
+      slides[parentId] = slide;
+      seen[key] = parentId;
+      layout.push({ id: parentId });
+    });
+    var meta = {};
+    if (song.title) meta.title = song.title;
+    if (song.author) meta.artist = song.author;
+    return {
+      name: song.title || 'Untitled', category: 'song',
+      settings: { activeLayout: layoutId, template: 'default' },
+      timestamps: { created: now, modified: now, used: null },
+      quickAccess: {}, meta: meta, slides: slides,
+      layouts: (function () { var o = {}; o[layoutId] = { name: 'Default', notes: '', slides: layout }; return o; })(),
+      media: {}
+    };
+  }
+
+  // items: [{kind: 'section'|'song', title, author, parts}]
+  function buildFreeShowProject(name, items, perSlide, maxChars) {
+    var now = Date.now(), shows = {}, refs = [];
+    items.forEach(function (it) {
+      if (it.kind === 'section') {
+        refs.push({ id: fsId(5), type: 'section', name: it.title || 'Section', notes: '' });
+        return;
+      }
+      var show = buildFreeShowShow(it, perSlide, maxChars, now);
+      if (!Object.keys(show.slides).length) return;
+      var id = fsId();
+      shows[id] = show;
+      refs.push({ id: id, type: 'show', name: show.name, layout: show.settings.activeLayout });
+    });
+    return {
+      project: { id: fsId(), name: name || 'Schedule', created: now, modified: now, used: now, parent: '/', shows: refs },
+      parentFolder: '',
+      shows: shows
+    };
+  }
+
   var api = {
     docxXmlToLines: docxXmlToLines, parseLines: parseLines,
     partsToText: partsToText, capitalise: capitalise, lyricsToParts: lyricsToParts, textToParts: textToParts, toSlides: toSlides,
-    slideRtf: slideRtf, buildDatabase: buildDatabase, buildEwsx: buildEwsx
+    slideRtf: slideRtf, buildDatabase: buildDatabase, buildEwsx: buildEwsx,
+    buildFreeShowProject: buildFreeShowProject
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EWCore = api;
